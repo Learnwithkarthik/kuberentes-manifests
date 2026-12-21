@@ -1,0 +1,14 @@
+# Change gatewayClassName to a real installed class first.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: demo-gateway
+  namespace: k8s-lab
+spec:
+  gatewayClassName: example-gateway-class
+  listeners:
+    - name: web
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces: {from: Same}

@@ -1,0 +1,9 @@
+# ADMIN: PriorityClass is cluster-scoped.
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: training-low-priority
+value: 1000
+globalDefault: false
+preemptionPolicy: Never
+description: Low-priority training jobs; will not preempt other Pods.

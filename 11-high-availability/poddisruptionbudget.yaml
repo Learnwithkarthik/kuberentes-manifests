@@ -1,0 +1,8 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web-pdb
+  namespace: k8s-lab
+spec:
+  minAvailable: 1
+  selector: {matchLabels: {app: nginx-app}}

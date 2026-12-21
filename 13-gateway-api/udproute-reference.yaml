@@ -1,0 +1,10 @@
+# REFERENCE ONLY: experimental/implementation-specific support on some clusters.
+apiVersion: gateway.networking.k8s.io/v1alpha2
+kind: UDPRoute
+metadata:
+  name: udp-route-demo
+  namespace: k8s-lab
+spec:
+  parentRefs: [{name: udp-gateway-placeholder}]
+  rules:
+    - backendRefs: [{name: udp-backend-placeholder, port: 5353}]

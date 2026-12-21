@@ -1,0 +1,15 @@
+# Needs a tainted node to demonstrate: kubectl taint node NODE_NAME dedicated=training:NoSchedule
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taint-toleration-demo
+  namespace: k8s-lab
+spec:
+  tolerations:
+    - key: dedicated
+      operator: Equal
+      value: training
+      effect: NoSchedule
+  containers:
+    - name: nginx
+      image: nginx:1.27

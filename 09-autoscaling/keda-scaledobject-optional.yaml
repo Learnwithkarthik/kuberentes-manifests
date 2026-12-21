@@ -1,0 +1,15 @@
+# OPTIONAL: install KEDA Operator and CRDs before using.
+# Activates scaling when queue or external metrics grow; here we show CPU scaler.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: web-keda-example
+  namespace: k8s-lab
+spec:
+  scaleTargetRef: {name: web-deployment}
+  minReplicaCount: 1
+  maxReplicaCount: 5
+  triggers:
+    - type: cpu
+      metricType: Utilization
+      metadata: {value: "60"}

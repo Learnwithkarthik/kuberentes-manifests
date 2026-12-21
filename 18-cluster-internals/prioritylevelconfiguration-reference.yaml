@@ -1,0 +1,10 @@
+# REFERENCE ONLY. Cluster-wide API Priority and Fairness can impact API availability.
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: PriorityLevelConfiguration
+metadata:
+  name: demo-exempt-reference
+spec:
+  type: Exempt
+  exempt:
+    nominalConcurrencyShares: 1
+    lendablePercent: 0

@@ -1,0 +1,9 @@
+# LEGACY API, informational only; EndpointSlice is preferred.
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: legacy-endpoints-reference
+  namespace: k8s-lab
+subsets:
+  - addresses: [{ip: "192.0.2.10"}]
+    ports: [{port: 80, protocol: TCP}]

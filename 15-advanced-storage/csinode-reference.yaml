@@ -1,0 +1,10 @@
+# REFERENCE ONLY: kubelet/CSI driver owns CSINode data.
+apiVersion: storage.k8s.io/v1
+kind: CSINode
+metadata:
+  name: example-node-placeholder
+spec:
+  drivers:
+    - name: example.csi.test
+      nodeID: example-id
+      topologyKeys: [topology.kubernetes.io/zone]

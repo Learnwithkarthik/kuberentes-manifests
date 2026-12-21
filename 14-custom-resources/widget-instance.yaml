@@ -1,0 +1,9 @@
+# Requires crd-widget.yaml first; no controller is included.
+apiVersion: example.com/v1
+kind: Widget
+metadata:
+  name: hello-widget
+  namespace: k8s-lab
+spec:
+  message: hello-custom-resources
+  replicas: 2

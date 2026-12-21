@@ -1,0 +1,16 @@
+# Grants ONLY HTTPRoutes in frontend-ns permission to reference Service shared-api in k8s-lab.
+# Does NOT grant traffic itself; target namespace must exist.
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: permit-frontend-shared-api
+  namespace: k8s-lab
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: frontend-ns
+  to:
+    - group: ""
+      kind: Service
+      name: shared-api

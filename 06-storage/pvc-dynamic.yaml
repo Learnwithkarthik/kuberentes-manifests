@@ -1,0 +1,10 @@
+# Requires an available default StorageClass; otherwise PVC may remain Pending.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: demo-dynamic-pvc
+  namespace: k8s-lab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 1Gi}

@@ -1,0 +1,10 @@
+# Separate namespace to demonstrate Pod Security Admission; does not change k8s-lab.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-restricted-lab
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted

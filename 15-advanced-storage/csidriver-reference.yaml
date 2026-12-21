@@ -1,0 +1,9 @@
+# REFERENCE ONLY. CSI driver registration is managed by driver operators.
+apiVersion: storage.k8s.io/v1
+kind: CSIDriver
+metadata:
+  name: example.csi.test
+spec:
+  attachRequired: true
+  podInfoOnMount: false
+  volumeLifecycleModes: [Persistent]

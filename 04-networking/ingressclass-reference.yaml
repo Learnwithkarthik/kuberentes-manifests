@@ -1,0 +1,7 @@
+# REFERENCE ONLY: controller value must match an installed controller.
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: example-custom
+spec:
+  controller: example.com/ingress-controller

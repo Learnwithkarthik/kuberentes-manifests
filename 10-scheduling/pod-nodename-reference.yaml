@@ -1,0 +1,11 @@
+# REFERENCE ONLY: replace nodeName with a real node before use.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: manual-node-assignment
+  namespace: k8s-lab
+spec:
+  nodeName: REPLACE_WITH_REAL_NODE_NAME
+  containers:
+    - name: nginx
+      image: nginx:1.27

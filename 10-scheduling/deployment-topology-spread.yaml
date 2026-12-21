@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: topology-spread-demo
+  namespace: k8s-lab
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: topology-spread-demo}}
+  template:
+    metadata: {labels: {app: topology-spread-demo}}
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: topology-spread-demo}}
+      containers:
+        - name: nginx
+          image: nginx:1.27

@@ -1,0 +1,15 @@
+# REFERENCE ONLY. API aggregation requires an actual HTTPS extension-apiserver.
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  name: v1alpha1.metricsdemo.example.com
+spec:
+  group: metricsdemo.example.com
+  version: v1alpha1
+  groupPriorityMinimum: 1000
+  versionPriority: 15
+  service:
+    name: api-extension-placeholder
+    namespace: k8s-lab
+    port: 443
+  insecureSkipTLSVerify: true

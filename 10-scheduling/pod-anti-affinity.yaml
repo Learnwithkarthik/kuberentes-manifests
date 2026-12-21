@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-antiaffinity-demo
+  namespace: k8s-lab
+  labels: {app: anti-affinity-demo}
+spec:
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector: {matchLabels: {app: nginx-app}}
+            topologyKey: kubernetes.io/hostname
+  containers:
+    - name: nginx
+      image: nginx:1.27

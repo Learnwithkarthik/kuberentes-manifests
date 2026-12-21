@@ -1,0 +1,25 @@
+# Requires 03-services/service-headless.yaml (name: web-headless).
+# Requires a default StorageClass for dynamic volumes.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web-stateful
+  namespace: k8s-lab
+spec:
+  serviceName: web-headless
+  replicas: 2
+  selector: {matchLabels: {app: stateful-web}}
+  template:
+    metadata: {labels: {app: stateful-web}}
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          volumeMounts:
+            - name: data
+              mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}

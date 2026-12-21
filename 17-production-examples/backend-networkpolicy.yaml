@@ -1,0 +1,13 @@
+# Requires NetworkPolicy enforcing CNI; restricts inbound to tier=backend.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-only-from-frontend
+  namespace: k8s-lab
+spec:
+  podSelector: {matchLabels: {tier: backend}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {tier: frontend}}
+      ports: [{protocol: TCP, port: 5678}]

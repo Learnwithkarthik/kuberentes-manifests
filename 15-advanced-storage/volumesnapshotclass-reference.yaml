@@ -1,0 +1,7 @@
+# REFERENCE ONLY: driver must match real installed snapshot-capable CSI driver.
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: demo-snapshot-class
+driver: example.csi.test
+deletionPolicy: Delete

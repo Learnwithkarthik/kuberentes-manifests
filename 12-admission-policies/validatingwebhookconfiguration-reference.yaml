@@ -1,0 +1,28 @@
+# REFERENCE ONLY. Requires HTTPS admission server at webhook-server.k8s-lab.svc.
+# Never apply without a working backend and CA trust (can block API requests).
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: demo-validating-webhook.example.com
+webhooks:
+  - name: validate.example.com
+    admissionReviewVersions: [v1]
+    sideEffects: None
+    failurePolicy: Ignore
+    timeoutSeconds: 2
+    clientConfig:
+      service:
+        name: webhook-server
+        namespace: k8s-lab
+        path: /validate
+        port: 443
+    rules:
+      - operations: [CREATE]
+        apiGroups: [""]
+        apiVersions: [v1]
+        resources: [pods]
+        scope: Namespaced
+    namespaceSelector:
+      matchLabels: {kubernetes.io/metadata.name: k8s-lab}
+    objectSelector:
+      matchLabels: {webhook-demo: "true"}

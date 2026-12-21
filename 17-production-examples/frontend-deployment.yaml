@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-frontend
+  namespace: k8s-lab
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: portal-frontend}}
+  template:
+    metadata: {labels: {app: portal-frontend, tier: frontend}}
+    spec:
+      terminationGracePeriodSeconds: 30
+      securityContext: {seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports: [{name: http, containerPort: 80}]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 300m, memory: 256Mi}
+          startupProbe:
+            httpGet: {path: /, port: http}
+            failureThreshold: 15
+            periodSeconds: 2
+          readinessProbe: {httpGet: {path: /, port: http}}
+          livenessProbe: {httpGet: {path: /, port: http}}

@@ -1,0 +1,19 @@
+# REFERENCE ONLY. Requires an existing real local path and a real NODE_NAME.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: local-pv-reference
+spec:
+  capacity: {storage: 1Gi}
+  volumeMode: Filesystem
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: demo-local-static
+  local: {path: /mnt/local-disk-REPLACE_ME}
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values: [REPLACE_WITH_REAL_NODE_NAME]

@@ -1,0 +1,12 @@
+# REFERENCE ONLY: StatefulSet/DaemonSet controllers create revisions.
+apiVersion: apps/v1
+kind: ControllerRevision
+metadata:
+  name: demo-revision-reference
+  namespace: k8s-lab
+revision: 1
+data:
+  apiVersion: v1
+  kind: Pod
+  metadata:
+    labels: {app: example}

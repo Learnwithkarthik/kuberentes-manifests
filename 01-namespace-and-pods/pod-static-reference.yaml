@@ -1,0 +1,12 @@
+# REFERENCE ONLY: copy to kubelet staticPodPath on a self-managed control-plane/node.
+# Do NOT create it with kubectl apply or expect to schedule it via API server.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: static-nginx-reference
+  namespace: kube-system
+  labels: {app: static-demo}
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27

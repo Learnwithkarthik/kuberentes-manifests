@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: web-replicaset
+  namespace: k8s-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: rs-demo}
+  template:
+    metadata:
+      labels: {app: rs-demo}
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports: [{containerPort: 80}]

@@ -1,0 +1,13 @@
+# RARE/LEGACY: PodTemplate is seldom needed directly; use Deployment.spec.template.
+apiVersion: v1
+kind: PodTemplate
+metadata:
+  name: sample-podtemplate
+  namespace: k8s-lab
+template:
+  metadata:
+    labels: {app: example-template}
+  spec:
+    containers:
+      - name: app
+        image: nginx:1.27

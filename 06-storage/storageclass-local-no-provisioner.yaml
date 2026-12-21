@@ -1,0 +1,9 @@
+# ADMIN / ADVANCED. Local PVs need explicit PVs and node affinity.
+# This StorageClass DOES NOT dynamically provision disks.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: demo-local-static
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Retain

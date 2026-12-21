@@ -1,0 +1,12 @@
+# Needs a REAL gRPC backend; the `grpc-api` Service is intentionally not bundled.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: grpc-route-demo
+  namespace: k8s-lab
+spec:
+  parentRefs: [{name: demo-gateway}]
+  rules:
+    - matches:
+        - method: {service: demo.v1.Greeter}
+      backendRefs: [{name: grpc-api, port: 50051}]

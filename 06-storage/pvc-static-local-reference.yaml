@@ -1,0 +1,11 @@
+# REFERENCE ONLY until local PV has been configured.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: local-pvc-reference
+  namespace: k8s-lab
+spec:
+  storageClassName: demo-local-static
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 1Gi}

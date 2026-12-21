@@ -1,0 +1,10 @@
+# REFERENCE ONLY: normally managed by Kubernetes attach/detach controller.
+apiVersion: storage.k8s.io/v1
+kind: VolumeAttachment
+metadata:
+  name: example-attachment-placeholder
+spec:
+  attacher: example.csi.test
+  nodeName: example-node-placeholder
+  source:
+    persistentVolumeName: example-pv-placeholder

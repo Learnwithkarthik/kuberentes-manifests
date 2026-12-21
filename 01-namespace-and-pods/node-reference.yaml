@@ -1,0 +1,10 @@
+# REFERENCE ONLY: Nodes are registered by kubelets / cloud node managers.
+# Do NOT kubectl apply this as a way to create a worker machine.
+apiVersion: v1
+kind: Node
+metadata:
+  name: example-worker-not-a-real-machine
+  labels:
+    environment: lab
+spec:
+  unschedulable: true

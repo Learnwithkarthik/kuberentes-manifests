@@ -1,0 +1,11 @@
+apiVersion: coordination.k8s.io/v1
+kind: Lease
+metadata:
+  name: demo-leader-lease
+  namespace: k8s-lab
+spec:
+  holderIdentity: demo-controller
+  leaseDurationSeconds: 15
+  acquireTime: "2026-01-01T00:00:00Z"
+  renewTime: "2026-01-01T00:00:00Z"
+  leaseTransitions: 0

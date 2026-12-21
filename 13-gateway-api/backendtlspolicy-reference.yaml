@@ -1,0 +1,14 @@
+# REFERENCE ONLY: needs real HTTPS Service and matching DNS certificate.
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: backend-tls-demo
+  namespace: k8s-lab
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: secure-backend-placeholder
+  validation:
+    hostname: secure-backend.example.com
+    wellKnownCACertificates: System

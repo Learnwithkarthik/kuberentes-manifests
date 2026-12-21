@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ephemeral-data-demo
+  namespace: k8s-lab
+spec:
+  volumes: [{name: cache, emptyDir: {sizeLimit: 100Mi}}]
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "echo cache > /cache/file; sleep 3600"]
+      volumeMounts: [{name: cache, mountPath: /cache}]

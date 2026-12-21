@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portal-backend
+  namespace: k8s-lab
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: portal-backend}}
+  template:
+    metadata: {labels: {app: portal-backend, tier: backend}}
+    spec:
+      containers:
+        - name: backend
+          image: hashicorp/http-echo:1.0
+          args: ["-text=hello-from-backend", "-listen=:5678"]
+          ports: [{name: http, containerPort: 5678}]
+          resources:
+            requests: {cpu: 25m, memory: 32Mi}
+            limits: {cpu: 150m, memory: 128Mi}
+          readinessProbe: {tcpSocket: {port: 5678}, initialDelaySeconds: 1}

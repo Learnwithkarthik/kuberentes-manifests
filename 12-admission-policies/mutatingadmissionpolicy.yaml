@@ -1,0 +1,23 @@
+# ADMIN / Kubernetes 1.36+: adds a label to ONLY opt-in Pod requests.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: label-opt-in-demo-pods
+spec:
+  failurePolicy: Fail
+  reinvocationPolicy: Never
+  matchConstraints:
+    namespaceSelector:
+      matchLabels: {kubernetes.io/metadata.name: k8s-lab}
+    objectSelector:
+      matchLabels: {mutate-demo: "true"}
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          [JSONPatch{op: "add", path: "/metadata/labels/demo.example.com~1mutated", value: "true"}]

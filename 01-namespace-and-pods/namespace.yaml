@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-lab
+  labels:
+    purpose: learning
+    # Restricted Pod Security is not enabled here because several labs demonstrate optional security settings.

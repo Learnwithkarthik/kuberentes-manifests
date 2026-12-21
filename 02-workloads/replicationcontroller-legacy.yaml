@@ -1,0 +1,15 @@
+# LEGACY / STUDY ONLY. Prefer Deployment (which manages ReplicaSets).
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: legacy-rc-demo
+  namespace: k8s-lab
+spec:
+  replicas: 1
+  selector: {app: legacy-rc-demo}
+  template:
+    metadata: {labels: {app: legacy-rc-demo}}
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27

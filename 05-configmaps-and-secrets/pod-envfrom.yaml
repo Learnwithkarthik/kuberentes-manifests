@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-env-demo
+  namespace: k8s-lab
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "echo APP_ENV=$APP_ENV; sleep 3600"]
+      envFrom:
+        - configMapRef: {name: app-config}
+      env:
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef: {name: app-secret-demo, key: username}

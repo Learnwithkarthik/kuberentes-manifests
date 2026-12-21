@@ -1,0 +1,8 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: portal-frontend-pdb
+  namespace: k8s-lab
+spec:
+  minAvailable: 1
+  selector: {matchLabels: {app: portal-frontend}}

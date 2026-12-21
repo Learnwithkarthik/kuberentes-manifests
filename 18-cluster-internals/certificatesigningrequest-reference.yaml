@@ -1,0 +1,9 @@
+# REFERENCE ONLY: Base64 string below is NOT an actual CSR.
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: example-csr-reference
+spec:
+  request: UkVQTEFDRV9XSVRIX1JFQUxfQ1NS
+  signerName: kubernetes.io/kube-apiserver-client
+  usages: [client auth]

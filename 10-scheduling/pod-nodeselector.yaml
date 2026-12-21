@@ -1,0 +1,11 @@
+# Label a worker first: kubectl label node NODE_NAME workload=training
+apiVersion: v1
+kind: Pod
+metadata:
+  name: node-selector-demo
+  namespace: k8s-lab
+spec:
+  nodeSelector: {workload: training}
+  containers:
+    - name: app
+      image: nginx:1.27
